@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c8gcj6klbequ5"]
+
+[ext_resource type="Script" uid="uid://ds82tyhnb2s4g" path="res://code/signal.gd" id="1_dqnih"]
+[ext_resource type="Texture2D" uid="uid://k3kfmqm3uaan" path="res://assets/image/point_glow.png" id="3_t6pxd"]
+
+[node name="Signal" type="Node2D" unique_id=2035571274]
+script = ExtResource("1_dqnih")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1328732499]
+show_behind_parent = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_t6pxd")

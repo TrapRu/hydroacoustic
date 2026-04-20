@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://3ptka7tjwmit"]
+
+[ext_resource type="Script" uid="uid://cho2mrgokdnsp" path="res://code/ui_object.gd" id="1_g0ye3"]
+[ext_resource type="FontFile" uid="uid://bn7h4qnaab7vk" path="res://assets/SixtyfourConvergence-Regular-VariableFont_BLED,SCAN,XELA,YELA.ttf" id="2_vdb6g"]
+
+[node name="UiObject" type="Node2D" unique_id=1737914808]
+script = ExtResource("1_g0ye3")
+
+[node name="Name" type="Label" parent="." unique_id=1038533601]
+offset_left = -75.0
+offset_top = -21.0
+offset_right = 75.0
+offset_bottom = 21.0
+theme_override_fonts/font = ExtResource("2_vdb6g")
+theme_override_font_sizes/font_size = 30
+text = "text"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=669365824]
+points = PackedVector2Array(-75, 20, 75, 20)
+width = 5.0

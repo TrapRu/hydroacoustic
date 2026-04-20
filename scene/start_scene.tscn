@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cjk1j4fd8dfil"]
+
+[ext_resource type="FontFile" uid="uid://dxt4papcttj0g" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_24qbo"]
+[ext_resource type="Script" uid="uid://bvblgp6qc7qbb" path="res://code/start_scene.gd" id="1_uheho"]
+[ext_resource type="AudioStream" uid="uid://4imrqrrnmlaf" path="res://assets/audio/low_voice.wav" id="2_ktkcv"]
+[ext_resource type="AudioStream" uid="uid://d3tp3o5medkop" path="res://assets/audio/high_voice.wav" id="3_qnhph"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qnhph"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("2_ktkcv")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yit26"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("3_qnhph")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i8kgv"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("3_qnhph")
+
+[sub_resource type="QuadMesh" id="QuadMesh_uheho"]
+
+[node name="StartScene" type="Control" unique_id=923918644]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uheho")
+dialog_voice = Array[AudioStream]([SubResource("AudioStreamRandomizer_qnhph"), SubResource("AudioStreamRandomizer_yit26"), SubResource("AudioStreamRandomizer_i8kgv")])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1355020555]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer" unique_id=229566091]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(619, 376.00003)
+scale = Vector2(1521.75, 908.75)
+mesh = SubResource("QuadMesh_uheho")
+
+[node name="IntroText" type="RichTextLabel" parent="CanvasLayer" unique_id=448265541]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -589.5
+offset_top = -46.75
+offset_right = 589.5
+offset_bottom = 46.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_24qbo")
+theme_override_font_sizes/normal_font_size = 60
+text = "text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1173315699]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

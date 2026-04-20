@@ -1,0 +1,279 @@
+[gd_scene format=3 uid="uid://bglyhxc6clcdg"]
+
+[ext_resource type="Script" uid="uid://bvsul4ounwl7c" path="res://code/ui.gd" id="1_c73ev"]
+[ext_resource type="Texture2D" uid="uid://c3xsodgn6i1gp" path="res://assets/image/background.png" id="2_qe48f"]
+[ext_resource type="Texture2D" uid="uid://dleg51hvkmuvd" path="res://assets/image/distance_display.png" id="3_3ycfw"]
+[ext_resource type="Texture2D" uid="uid://bhxrvb007k5j3" path="res://assets/image/lever_mode.png" id="3_87k4a"]
+[ext_resource type="Texture2D" uid="uid://cyvj66jl0oqhk" path="res://assets/image/lever.png" id="3_cbomc"]
+[ext_resource type="Texture2D" uid="uid://c5hbel4cbk3uf" path="res://assets/image/arrow_up.png" id="3_wbuqp"]
+[ext_resource type="FontFile" uid="uid://bn7h4qnaab7vk" path="res://assets/SixtyfourConvergence-Regular-VariableFont_BLED,SCAN,XELA,YELA.ttf" id="4_7gjmc"]
+[ext_resource type="Texture2D" uid="uid://crqpjsw6twpmf" path="res://assets/image/arrow_down.png" id="4_lwasl"]
+[ext_resource type="Texture2D" uid="uid://0tux40na0la3" path="res://assets/image/arrow_left.png" id="5_0squ3"]
+[ext_resource type="Texture2D" uid="uid://cxb7bgj508a7c" path="res://assets/image/case_left_right.png" id="6_0squ3"]
+[ext_resource type="Texture2D" uid="uid://cw6dg1g647q1m" path="res://assets/image/arrow_right.png" id="6_lj1a1"]
+[ext_resource type="Texture2D" uid="uid://c57ywu0yqy22u" path="res://assets/image/case_up_down.png" id="7_lj1a1"]
+[ext_resource type="Texture2D" uid="uid://djgielix273bh" path="res://assets/image/speed_bar_left_right.png" id="10_rxvkj"]
+[ext_resource type="Texture2D" uid="uid://cgmnjosv488jg" path="res://assets/image/speed_bar_up_down.png" id="11_gkllu"]
+[ext_resource type="FontFile" uid="uid://2ycmrgwm2nba" path="res://assets/RubikStorm-Regular.ttf" id="14_7gjmc"]
+[ext_resource type="Texture2D" uid="uid://ctwemswf2fq61" path="res://assets/image/list.png" id="14_eqhda"]
+[ext_resource type="FontFile" uid="uid://dxt4papcttj0g" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="15_h5qp4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_3ycfw"]
+size = Vector2(2000, 2000)
+
+[node name="Ui" type="Control" unique_id=1372918526]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c73ev")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1722239935]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=391025769]
+texture_filter = 1
+position = Vector2(640, 360)
+scale = Vector2(10, 10)
+texture = ExtResource("2_qe48f")
+
+[node name="DistanceDisplay" type="Sprite2D" parent="CanvasLayer" unique_id=1343051180]
+texture_filter = 1
+position = Vector2(1100.9999, 52.999996)
+scale = Vector2(11, 11)
+texture = ExtResource("3_3ycfw")
+
+[node name="SonarMode" type="TextureButton" parent="CanvasLayer" unique_id=2117733624]
+custom_minimum_size = Vector2(160, 80)
+offset_left = 130.0
+offset_top = 30.0
+offset_right = 290.0
+offset_bottom = 110.0
+toggle_mode = true
+
+[node name="Sprite_switch" type="Sprite2D" parent="CanvasLayer/SonarMode" unique_id=2071215322]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("3_87k4a")
+centered = false
+vframes = 2
+
+[node name="Distance" type="Label" parent="CanvasLayer" unique_id=1748488258]
+offset_left = 947.0
+offset_top = 39.0
+offset_right = 1253.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_7gjmc")
+theme_override_font_sizes/font_size = 28
+text = "text"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Sonar_switch" type="TextureButton" parent="CanvasLayer" unique_id=2107983860]
+custom_minimum_size = Vector2(80, 160)
+offset_left = 20.0
+offset_top = 140.0
+offset_right = 100.0
+offset_bottom = 300.0
+toggle_mode = true
+
+[node name="Sprite_switch" type="Sprite2D" parent="CanvasLayer/Sonar_switch" unique_id=1486775260]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("3_cbomc")
+centered = false
+hframes = 2
+
+[node name="LeftRight" type="Node2D" parent="CanvasLayer" unique_id=82686588]
+position = Vector2(225, 660)
+
+[node name="CaseLeftRight" type="Sprite2D" parent="CanvasLayer/LeftRight" unique_id=523566676]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("6_0squ3")
+
+[node name="Button_right" type="TextureButton" parent="CanvasLayer/LeftRight" unique_id=751975317]
+custom_minimum_size = Vector2(80, 80)
+offset_left = 5.0
+offset_top = -40.0
+offset_right = 85.0
+offset_bottom = 40.0
+
+[node name="Sprite_right" type="Sprite2D" parent="CanvasLayer/LeftRight/Button_right" unique_id=1211768802]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("6_lj1a1")
+centered = false
+hframes = 2
+
+[node name="Button_left" type="TextureButton" parent="CanvasLayer/LeftRight" unique_id=1910560883]
+custom_minimum_size = Vector2(80, 80)
+offset_left = -85.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = 40.0
+
+[node name="Sprite_left" type="Sprite2D" parent="CanvasLayer/LeftRight/Button_left" unique_id=1805627345]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("5_0squ3")
+centered = false
+hframes = 2
+
+[node name="UpDown" type="Node2D" parent="CanvasLayer" unique_id=1493060844]
+position = Vector2(60, 485)
+
+[node name="CaseLeftRight" type="Sprite2D" parent="CanvasLayer/UpDown" unique_id=1365833521]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("7_lj1a1")
+
+[node name="Button_down" type="TextureButton" parent="CanvasLayer/UpDown" unique_id=1430157126]
+custom_minimum_size = Vector2(80, 80)
+offset_left = -40.0
+offset_top = 5.0
+offset_right = 40.0
+offset_bottom = 85.0
+
+[node name="Sprite_down" type="Sprite2D" parent="CanvasLayer/UpDown/Button_down" unique_id=1900917122]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("4_lwasl")
+centered = false
+hframes = 2
+
+[node name="Button_up" type="TextureButton" parent="CanvasLayer/UpDown" unique_id=36940610]
+custom_minimum_size = Vector2(80, 80)
+offset_left = -40.0
+offset_top = -85.0
+offset_right = 40.0
+offset_bottom = -5.0
+
+[node name="Sprite_up" type="Sprite2D" parent="CanvasLayer/UpDown/Button_up" unique_id=10857753]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("3_wbuqp")
+centered = false
+hframes = 2
+
+[node name="SpeedBarLeftRight" type="Sprite2D" parent="CanvasLayer" unique_id=410193912]
+texture_filter = 1
+position = Vector2(226, 590)
+scale = Vector2(10, 10)
+texture = ExtResource("10_rxvkj")
+vframes = 11
+frame = 5
+
+[node name="SpeedBarUpDown" type="Sprite2D" parent="CanvasLayer" unique_id=404537666]
+texture_filter = 1
+position = Vector2(130.00002, 485)
+scale = Vector2(10, 10)
+texture = ExtResource("11_gkllu")
+hframes = 11
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=2022600244]
+texture_filter = 1
+position = Vector2(1139, 374)
+scale = Vector2(10, 10)
+texture = ExtResource("14_eqhda")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1198640091]
+offset_left = 150.0
+offset_top = 67.0
+offset_right = 271.0
+offset_bottom = 187.0
+theme_override_colors/font_color = Color(0.77734375, 0.77734375, 0.77734375, 1)
+theme_override_fonts/font = ExtResource("14_7gjmc")
+theme_override_font_sizes/font_size = 32
+text = "MODE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1740093977]
+offset_left = 121.0
+offset_top = 166.0
+offset_right = 267.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("14_7gjmc")
+theme_override_font_sizes/font_size = 40
+text = "SONAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer" unique_id=2087845585]
+offset_top = 263.0
+offset_right = 121.0
+offset_bottom = 383.0
+theme_override_colors/font_color = Color(0.77734375, 0.77734375, 0.77734375, 1)
+theme_override_fonts/font = ExtResource("14_7gjmc")
+theme_override_font_sizes/font_size = 32
+text = "OFF"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="CanvasLayer" unique_id=830575233]
+offset_left = -1.0
+offset_top = 61.0
+offset_right = 120.0
+offset_bottom = 181.0
+theme_override_colors/font_color = Color(0.77734375, 0.77734375, 0.77734375, 1)
+theme_override_fonts/font = ExtResource("14_7gjmc")
+theme_override_font_sizes/font_size = 32
+text = "ON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="CanvasLayer" unique_id=1418851857]
+offset_left = 150.0
+offset_top = 452.0
+offset_right = 296.0
+offset_bottom = 572.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("14_7gjmc")
+theme_override_font_sizes/font_size = 40
+text = "MOVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="CanvasLayer" unique_id=661500299]
+offset_left = 1013.0001
+offset_top = 142.00003
+offset_right = 1275.0001
+offset_bottom = 634.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_h5qp4")
+theme_override_font_sizes/font_size = 24
+text = "- Your goal is to reach the designated point.
+- You have SONAR at your disposal; it will help you navigate underwater.
+- You may encounter dangers along the way — try to avoid them.
+- The best way to become invisible is to go blind."
+autowrap_mode = 3
+
+[node name="BlackScreen" type="MeshInstance2D" parent="CanvasLayer" unique_id=484581099]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(652, 383)
+mesh = SubResource("QuadMesh_3ycfw")
+
+[node name="Timer" type="Timer" parent="." unique_id=519098426]
+one_shot = true
+autostart = true
+
+[connection signal="toggled" from="CanvasLayer/SonarMode" to="." method="_on_sonar_mode_toggled"]
+[connection signal="toggled" from="CanvasLayer/Sonar_switch" to="." method="_on_sonar_switch_toggled"]
+[connection signal="button_down" from="CanvasLayer/LeftRight/Button_right" to="." method="_on_button_right_button_down"]
+[connection signal="button_up" from="CanvasLayer/LeftRight/Button_right" to="." method="_on_button_right_button_up"]
+[connection signal="pressed" from="CanvasLayer/LeftRight/Button_right" to="." method="_on_button_right_pressed"]
+[connection signal="button_down" from="CanvasLayer/LeftRight/Button_left" to="." method="_on_button_left_button_down"]
+[connection signal="button_up" from="CanvasLayer/LeftRight/Button_left" to="." method="_on_button_left_button_up"]
+[connection signal="pressed" from="CanvasLayer/LeftRight/Button_left" to="." method="_on_button_left_pressed"]
+[connection signal="button_down" from="CanvasLayer/UpDown/Button_down" to="." method="_on_button_down_button_down"]
+[connection signal="button_up" from="CanvasLayer/UpDown/Button_down" to="." method="_on_button_down_button_up"]
+[connection signal="pressed" from="CanvasLayer/UpDown/Button_down" to="." method="_on_button_down_pressed"]
+[connection signal="button_down" from="CanvasLayer/UpDown/Button_up" to="." method="_on_button_up_button_down"]
+[connection signal="button_up" from="CanvasLayer/UpDown/Button_up" to="." method="_on_button_up_button_up"]
+[connection signal="pressed" from="CanvasLayer/UpDown/Button_up" to="." method="_on_button_up_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

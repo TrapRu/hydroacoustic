@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://divi6cj1t1cii"]
+
+[ext_resource type="Script" uid="uid://85cpgaieluef" path="res://code/main.gd" id="1_brvut"]
+[ext_resource type="PackedScene" uid="uid://deyg411y65rpf" path="res://scene/player.tscn" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://bglyhxc6clcdg" path="res://scene/UI.tscn" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://djsrtklfjg5c2" path="res://scene/level.tscn" id="4_brvut"]
+
+[sub_resource type="Environment" id="Environment_0ha60"]
+background_mode = 3
+glow_enabled = true
+
+[node name="Main" type="Node2D" unique_id=2017382732]
+script = ExtResource("1_brvut")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=427624815]
+environment = SubResource("Environment_0ha60")
+
+[node name="Level" parent="." unique_id=1688038700 instance=ExtResource("4_brvut")]
+
+[node name="Player" parent="." unique_id=950536601 instance=ExtResource("1_itxqv")]
+position = Vector2(515, -3687)
+motion_mode = 1
+
+[node name="Ui" parent="." unique_id=1372918526 instance=ExtResource("3_wp4xf")]

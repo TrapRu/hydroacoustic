@@ -1,0 +1,54 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Hydroacoustic"
+run/main_scene="uid://divi6cj1t1cii"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://assets/image/icon.svg"
+
+[autoload]
+
+Global="*uid://dh0hmds7dji3v"
+SoundManager="*uid://ci57fqdmraddw"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[global_group]
+
+world=""
+player=""
+mine=""
+enemy=""
+attack=""
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="attack"
+2d_physics/layer_3="enemy"
+2d_physics/layer_4="player"
+2d_physics/layer_5="mine"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+viewport/hdr_2d=true

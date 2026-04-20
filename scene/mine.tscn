@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyygpp70ycfin"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6lpgd"]
+
+[node name="Mine" type="StaticBody2D" unique_id=283261556 groups=["mine"]]
+collision_layer = 16
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=668317523]
+shape = SubResource("CircleShape2D_6lpgd")

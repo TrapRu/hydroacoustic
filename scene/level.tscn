@@ -1,0 +1,328 @@
+[gd_scene format=3 uid="uid://djsrtklfjg5c2"]
+
+[ext_resource type="Script" uid="uid://e7a3iuwepds3" path="res://code/level.gd" id="1_dmi07"]
+[ext_resource type="PackedScene" uid="uid://bfxtmlu4nkwhf" path="res://scene/enemy.tscn" id="1_s4405"]
+[ext_resource type="PackedScene" uid="uid://dyygpp70ycfin" path="res://scene/mine.tscn" id="2_36wlx"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_dmi07"]
+size = Vector2(1000, 1000)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_36wlx"]
+radius = 1509.0792
+
+[node name="Level" type="Node2D" unique_id=1688038700]
+script = ExtResource("1_dmi07")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=616027375]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(113.000015, -5666.0005)
+scale = Vector2(6.40212, 20.667034)
+mesh = SubResource("QuadMesh_dmi07")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=63511171 groups=["world"]]
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1261409572]
+build_mode = 1
+polygon = PackedVector2Array(-352, 54, -309, 127, -212, 185, -134, 205, -55, 265, 94, 281, 155, 261, 184, 204, 254, 154, 269, 64, 246, -14, 275, -78, 269, -163, 326, -239, 358, -182, 398, -193, 385, -279, 426, -326, 456, -425, 480, -515, 498, -564, 529, -625, 558, -692, 626, -660, 704, -682, 729, -771, 719, -857, 658, -899, 612, -859, 577, -869, 552, -933, 561, -999, 607, -1046, 558, -1187, 651, -1277, 626, -1357, 620, -1456, 707, -1503, 618, -1758, 695, -2028, 1167, -2419, 1281, -3783, 1377, -4299, 1481, -4500, 1478, -4653, 1528, -4759, 1599, -4830, 1579, -4938, 1502, -4988, 1353, -4945, 1215, -4978, 1184, -5027, 1219, -5093, 1336, -5134, 1366, -5213, 1310, -5282, 1240, -5287, 1158, -5345, 1150, -5517, 1207, -5792, 1169, -6019, 1226, -6221, 1301, -6532, 1491, -6885, 1538, -7092, 1483, -7396, 1509, -7648, 1595, -7981, 1560, -8193, 1495, -8347, 1335, -8406, 1443, -8803, 1469, -9116, 1563, -9327, 1571, -9649, 1477, -9777, 1440, -9932, 1235, -10194, 1143, -10436, 1093, -10845, 1310, -11054, 1630, -12036, 1224, -13014, 551, -13409, -71, -13448, -711, -13142, -1100, -12553, -1278, -12075, -1072, -11258, -733, -10796, -1169.4608, -9686.69, -1062, -9516, -993, -9383, -897, -9357, -820, -9376, -755, -9316, -715, -9235, -725, -9140, -815, -9100, -940, -9145, -1026, -9222, -1124.5587, -9185.464, -1146, -9044, -1098, -8889, -917, -8289, -892, -8105, -942, -8016, -1019, -7910, -1045, -7774, -1101, -7592, -1045, -7284, -999, -6986, -907, -6776, -859, -6641, -878, -6464, -939, -6304, -949, -6128, -893, -5890, -814, -5755, -793, -5611, -819, -5457, -881, -5335, -1003, -5203, -1112, -5055, -1115, -4759, -1095, -4510, -1195, -3901, -1128, -2846, -973, -2461, -863, -2129, -312, -1706, -341, -1585, -194, -1514, -152, -1445, -186, -1354, -262, -1328, -282, -1231, -183, -1209, -171, -1145, -280, -1084, -291, -1036, -282, -976, -339, -956, -413, -921, -413, -849, -456, -778, -429, -728, -391, -706, -391, -630, -443, -560, -509, -503, -504, -435, -463, -401, -435, -366, -429, -307, -385, -304, -348, -340, -312, -326, -280, -207, -304, -134, -352, -45)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Area2D" unique_id=1698491997]
+position = Vector2(1659.0001, 9.0000305)
+rotation = -1.0792753
+build_mode = 1
+polygon = PackedVector2Array(102, -1824, 64, -1845, 25, -1841, -5, -1879, -10, -1928, 28, -1977, 95, -1997, 158, -2019, 225, -1991, 259, -1884, 246, -1780, 220, -1716, 163, -1683, 87, -1672, 3, -1702, -13, -1741, 32, -1766, 79, -1751, 101, -1783)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Area2D" unique_id=1560891234]
+position = Vector2(-267, 222)
+build_mode = 1
+polygon = PackedVector2Array(-63, -1765, -88, -1808, -85, -1869, -70, -1914, -23, -1922, 11, -1902, 54, -1899, 76, -1918, 72, -1959, 95, -1997, 152, -1986, 186, -1935, 203, -1861, 240, -1883, 281, -1878, 299, -1793, 257, -1732, 203, -1689, 162, -1714, 156, -1757, 146, -1769, 120, -1775, 94, -1737, 42, -1738, -23, -1734)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Area2D" unique_id=33820550]
+position = Vector2(325, 293)
+build_mode = 1
+polygon = PackedVector2Array(31, -1772, 25, -1841, 75, -1886, 157, -1937, 252, -1938, 338, -1907, 386, -1800, 321, -1729, 263, -1751, 207, -1752, 167, -1723, 128, -1723, 91, -1767)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Area2D" unique_id=1732007777]
+position = Vector2(-400, -674)
+build_mode = 1
+polygon = PackedVector2Array(175, -1109, 76, -1136, -151, -1208, -737, -1196, -750, -3743, -225, -3483, 71, -3073, 360, -2847, 535, -2661, 527, -2423, 393, -2303, 251, -2246, 134, -2205, 111, -2069, 173, -1977, 284, -1915, 407, -1899, 483, -1843, 526, -1769, 497, -1710, 425, -1693, 318, -1606, 328, -1525, 244, -1525, 182, -1564, 19, -1516, 39, -1444, 47, -1394, 239, -1089)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Area2D" unique_id=1524789431]
+position = Vector2(536.9999, -4620)
+rotation = 3.0697527
+build_mode = 1
+polygon = PackedVector2Array(-235.97925, -1053.6558, -247.66418, -919.14746, -344.18665, -817.8142, -383.62134, -618.12964, -488.48962, -498.34814, -637.15, -424.8291, -869.41296, -429.5122, -1102.1335, -511.42822, -109.1637, -3052.7095, 180.48901, -2981.7356, 224.19458, -2906.4043, 187.85388, -2763.6445, 220.18408, -2599.9014, 257.89014, -2496.9294, 330.90222, -2466.6104, 449.531, -2471.1072, 527, -2423, 511.8855, -2362.351, 393, -2303, 314.8584, -2174.0073, 267.36804, -2099.2231, 171.90271, -2110.1038, 111, -2069, 173, -1977, 263.70435, -1908.9954, 407, -1899, 525.4219, -1825.9956, 631.8019, -1841.3997, 676.8788, -1799.0552, 638.01373, -1732.6736, 535.46484, -1686.916, 425, -1693, 371.4348, -1650.5964, 305.67682, -1656.331, 268.84857, -1534.6606, 162.68835, -1396.9255, 79.44934, -1354.7915, 100.2561, -1225.9658, 9.260559, -1201.4338, -49.4541, -1054.2688, -103.53015, -1055.1526, -179.31921, -1088.6792)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Area2D" unique_id=975410445]
+position = Vector2(473, -3145)
+build_mode = 1
+polygon = PackedVector2Array(12, -1843, 67, -1874, 124, -1848, 156, -1824, 124, -1756, 78, -1754, 41, -1798)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Area2D" unique_id=1886015746]
+position = Vector2(-327, -3180)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(12, -1843, -6.1930237, -1870.0068, 18.828247, -1891.9824, 41.809845, -1872.9604, 67, -1874, 85.83594, -1899.918, 122.82625, -1889.8823, 143.80885, -1871.8618, 136.7818, -1843.8687, 107.77118, -1832.8965, 103.74219, -1802.9004, 132.70932, -1768.8726, 143.67067, -1728.8618, 103.66875, -1726.9004, 78, -1754, 48.686157, -1744.9536, 30.71228, -1771.9712, 8.723877, -1783.9922, 1.7422485, -1802.999)
+
+[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="Area2D" unique_id=1126547353]
+position = Vector2(-559.00006, -6895)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(48.3721, -1419.9541, 101.41077, -1459.9038, 177.39137, -1439.8296, 191.34692, -1393.8159, 219.27832, -1322.7896, 198.2358, -1278.8091, 158.23387, -1276.8477, 103.25128, -1294.9009, 56.307373, -1352.9463)
+
+[node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="Area2D" unique_id=547566831]
+position = Vector2(555.99994, -6922.9995)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(48.3721, -1419.9541, 64.42529, -1474.9395, 154.4552, -1505.8516, 242.41461, -1463.7666, 241.33057, -1376.7676, 190.29578, -1340.8174, 156.26099, -1304.8496, 103.25128, -1294.9009, 87.34802, -1394.917)
+
+[node name="CollisionPolygon2D11" type="CollisionPolygon2D" parent="Area2D" unique_id=673740479]
+position = Vector2(21, -7357)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(-16.479033, -1574.0171, 87.48999, -1541.9165, 180.46869, -1519.8267, 249.46674, -1517.7603, 295.39133, -1439.7153, 301.30533, -1350.7095, 260.24353, -1286.7495, 159.24356, -1286.8472, 99.26871, -1312.9048, 10.270679, -1314.9907, -61.7718, -1271.061, -122.75245, -1291.1196, -130.66644, -1380.1274, -89.546646, -1504.0874)
+
+[node name="CollisionPolygon2D12" type="CollisionPolygon2D" parent="Area2D" unique_id=2043868191]
+position = Vector2(-880.99994, -7499)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(48.3721, -1419.9541, 101.41077, -1459.9038, 177.39137, -1439.8296, 191.34692, -1393.8159, 258.31696, -1362.751, 284.26764, -1311.7256, 265.2281, -1270.7441, 220.21838, -1260.7871, 176.23676, -1279.8301, 138.21844, -1260.8662, 120.180786, -1221.8838, 68.18176, -1222.9346, 37.218445, -1260.9639, 61.25714, -1300.9414, 56.307373, -1352.9463)
+
+[node name="CollisionPolygon2D14" type="CollisionPolygon2D" parent="Area2D" unique_id=1910015828]
+position = Vector2(-436.99997, -7878)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(55.47162, -1522.9468, 112.49188, -1543.8921, 172.47543, -1526.8335, 201.43387, -1483.8062, 191.34692, -1393.8159, 219.27832, -1322.7896, 218.22418, -1266.7905, 174.19424, -1235.8325, 129.19427, -1235.8765, 91.21649, -1258.9126, 44.279327, -1323.9585, 34.35373, -1400.9673)
+
+[node name="CollisionPolygon2D15" type="CollisionPolygon2D" parent="Area2D" unique_id=53251024]
+position = Vector2(435, -7874.9995)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(48.3721, -1419.9541, 135.3364, -1382.8701, 235.33243, -1378.7734, 316.38358, -1431.6953, 452.37192, -1419.5635, 522.3246, -1370.4961, 537.2743, -1318.4824, 486.24246, -1285.5322, 413.25888, -1302.6025, 351.23868, -1281.6621, 320.20193, -1243.6924, 256.17398, -1214.7539, 123.18082, -1221.8828, 38.212708, -1254.9648, -50.786285, -1256.0508, -101.73215, -1312.0996, -52.662598, -1384.0518)
+
+[node name="CollisionPolygon2D16" type="CollisionPolygon2D" parent="Area2D" unique_id=1321989172]
+position = Vector2(997, -7191)
+rotation = -0.00096630247
+build_mode = 1
+polygon = PackedVector2Array(43.406067, -1454.9595, 127.475525, -1526.8784, 233.50922, -1561.7754, 375.50153, -1553.6377, 453.5584, -1612.5625, 472.38165, -1429.5444, 507.22125, -1263.5112, 443.1419, -1181.5728, 272.174, -1214.7378, 137.21661, -1258.8687, 65.224304, -1266.938, 17.271667, -1315.9849, 13.342224, -1388.9888)
+
+[node name="Mines" type="Node2D" parent="." unique_id=733038600]
+position = Vector2(245, -4465)
+
+[node name="Mine" parent="Mines" unique_id=283261556 instance=ExtResource("2_36wlx")]
+position = Vector2(16, 550)
+
+[node name="Mine2" parent="Mines" unique_id=1162280380 instance=ExtResource("2_36wlx")]
+position = Vector2(476, 406)
+
+[node name="Mine3" parent="Mines" unique_id=261548197 instance=ExtResource("2_36wlx")]
+position = Vector2(-433, 369)
+
+[node name="Mine4" parent="Mines" unique_id=118424395 instance=ExtResource("2_36wlx")]
+position = Vector2(-220, -148)
+
+[node name="Mine5" parent="Mines" unique_id=1717718268 instance=ExtResource("2_36wlx")]
+position = Vector2(193, -84)
+
+[node name="Mine6" parent="Mines" unique_id=689261780 instance=ExtResource("2_36wlx")]
+position = Vector2(-127, 154)
+
+[node name="Mine7" parent="Mines" unique_id=1903354499 instance=ExtResource("2_36wlx")]
+position = Vector2(242, 190)
+
+[node name="Mine8" parent="Mines" unique_id=476291259 instance=ExtResource("2_36wlx")]
+position = Vector2(-489, -75)
+
+[node name="Mine9" parent="Mines" unique_id=56907947 instance=ExtResource("2_36wlx")]
+position = Vector2(79, -226)
+
+[node name="Mine10" parent="Mines" unique_id=1107327692 instance=ExtResource("2_36wlx")]
+position = Vector2(695, -113)
+
+[node name="Mine11" parent="Mines" unique_id=1105647064 instance=ExtResource("2_36wlx")]
+position = Vector2(-2, -58)
+
+[node name="Mine12" parent="Mines" unique_id=1815200846 instance=ExtResource("2_36wlx")]
+position = Vector2(1054, -92)
+
+[node name="Mine13" parent="Mines" unique_id=1827525629 instance=ExtResource("2_36wlx")]
+position = Vector2(466, -96)
+
+[node name="Mine14" parent="Mines" unique_id=1981231210 instance=ExtResource("2_36wlx")]
+position = Vector2(1159, -329)
+
+[node name="Mine15" parent="Mines" unique_id=1281795852 instance=ExtResource("2_36wlx")]
+position = Vector2(-828, -160)
+
+[node name="Mine16" parent="Mines" unique_id=1956066920 instance=ExtResource("2_36wlx")]
+position = Vector2(-1019, -75)
+
+[node name="Mine17" parent="Mines" unique_id=1448016958 instance=ExtResource("2_36wlx")]
+position = Vector2(-711, 5)
+
+[node name="Mine18" parent="Mines" unique_id=1059813811 instance=ExtResource("2_36wlx")]
+position = Vector2(-866, 170)
+
+[node name="Mine19" parent="Mines" unique_id=1654203383 instance=ExtResource("2_36wlx")]
+position = Vector2(836, 177)
+
+[node name="Mine20" parent="Mines" unique_id=356136268 instance=ExtResource("2_36wlx")]
+position = Vector2(633, 86)
+
+[node name="Mines2" type="Node2D" parent="." unique_id=1459880404]
+position = Vector2(208, -4920)
+rotation = 3.1254635
+
+[node name="Mine" parent="Mines2" unique_id=633371301 instance=ExtResource("2_36wlx")]
+position = Vector2(46, 469)
+
+[node name="Mine2" parent="Mines2" unique_id=490991462 instance=ExtResource("2_36wlx")]
+position = Vector2(495, 277)
+
+[node name="Mine3" parent="Mines2" unique_id=1939414711 instance=ExtResource("2_36wlx")]
+position = Vector2(-433, 258)
+
+[node name="Mine4" parent="Mines2" unique_id=133353329 instance=ExtResource("2_36wlx")]
+position = Vector2(-350.93793, -192.68503)
+
+[node name="Mine5" parent="Mines2" unique_id=1060656040 instance=ExtResource("2_36wlx")]
+position = Vector2(66.62062, -161.9464)
+
+[node name="Mine6" parent="Mines2" unique_id=1683956030 instance=ExtResource("2_36wlx")]
+position = Vector2(-132.46677, 89.875)
+
+[node name="Mine7" parent="Mines2" unique_id=684955999 instance=ExtResource("2_36wlx")]
+position = Vector2(190.58797, 89.085724)
+
+[node name="Mine8" parent="Mines2" unique_id=604753631 instance=ExtResource("2_36wlx")]
+position = Vector2(-489, -75)
+
+[node name="Mine9" parent="Mines2" unique_id=735114131 instance=ExtResource("2_36wlx")]
+position = Vector2(-946.312, -298.3014)
+
+[node name="Mine10" parent="Mines2" unique_id=1677548997 instance=ExtResource("2_36wlx")]
+position = Vector2(695, -113)
+
+[node name="Mine11" parent="Mines2" unique_id=439966622 instance=ExtResource("2_36wlx")]
+position = Vector2(940, 62)
+
+[node name="Mine12" parent="Mines2" unique_id=322732499 instance=ExtResource("2_36wlx")]
+position = Vector2(1199.6019, 34.35211)
+
+[node name="Mine13" parent="Mines2" unique_id=884809705 instance=ExtResource("2_36wlx")]
+position = Vector2(351.3416, -142.35187)
+
+[node name="Mine14" parent="Mines2" unique_id=1872308048 instance=ExtResource("2_36wlx")]
+position = Vector2(1080.9886, -176.58826)
+
+[node name="Mine15" parent="Mines2" unique_id=857206497 instance=ExtResource("2_36wlx")]
+position = Vector2(-828, -160)
+
+[node name="Mine16" parent="Mines2" unique_id=1900613099 instance=ExtResource("2_36wlx")]
+position = Vector2(-1019, -75)
+
+[node name="Mine17" parent="Mines2" unique_id=855393047 instance=ExtResource("2_36wlx")]
+position = Vector2(-711, 5)
+
+[node name="Mine18" parent="Mines2" unique_id=1125516359 instance=ExtResource("2_36wlx")]
+position = Vector2(-866, 170)
+
+[node name="Mine19" parent="Mines2" unique_id=349376931 instance=ExtResource("2_36wlx")]
+position = Vector2(836, 177)
+
+[node name="Mine20" parent="Mines2" unique_id=1768870208 instance=ExtResource("2_36wlx")]
+position = Vector2(624.0961, 61.073578)
+
+[node name="Mine21" parent="Mines2" unique_id=192682392 instance=ExtResource("2_36wlx")]
+position = Vector2(-1.1019745, 3478.4348)
+
+[node name="Mine22" parent="Mines2" unique_id=1702475491 instance=ExtResource("2_36wlx")]
+position = Vector2(490.76917, 3738.4019)
+
+[node name="Mine23" parent="Mines2" unique_id=53010541 instance=ExtResource("2_36wlx")]
+position = Vector2(-516.3256, 3674.1504)
+
+[node name="Mine24" parent="Mines2" unique_id=1369555699 instance=ExtResource("2_36wlx")]
+position = Vector2(-393.45496, 3993.1738)
+
+[node name="Mine25" parent="Mines2" unique_id=1029239146 instance=ExtResource("2_36wlx")]
+position = Vector2(-727.2985, 3918.7798)
+
+[node name="Mine26" parent="Mines2" unique_id=1943855716 instance=ExtResource("2_36wlx")]
+position = Vector2(616.0426, 4094.4685)
+
+[node name="Mine27" parent="Mines2" unique_id=743655317 instance=ExtResource("2_36wlx")]
+position = Vector2(65.08165, 4335.614)
+
+[node name="Mine28" parent="Mines2" unique_id=1552474702 instance=ExtResource("2_36wlx")]
+position = Vector2(685.6296, 4616.6587)
+
+[node name="Mine29" parent="Mines2" unique_id=1673411034 instance=ExtResource("2_36wlx")]
+position = Vector2(-1090.1875, 4342.982)
+
+[node name="Mine30" parent="Mines2" unique_id=1781239668 instance=ExtResource("2_36wlx")]
+position = Vector2(1149.3765, 4140.076)
+
+[node name="Mine31" parent="Mines2" unique_id=2133594985 instance=ExtResource("2_36wlx")]
+position = Vector2(-246.15257, 4657.6357)
+
+[node name="Mine32" parent="Mines2" unique_id=1445635592 instance=ExtResource("2_36wlx")]
+position = Vector2(-888.6657, 4622.2686)
+
+[node name="Mine33" parent="Mines2" unique_id=977086766 instance=ExtResource("2_36wlx")]
+position = Vector2(218.27086, 4697.132)
+
+[node name="Mine34" parent="Mines2" unique_id=548155650 instance=ExtResource("2_36wlx")]
+position = Vector2(981.7037, 4800.458)
+
+[node name="Enemy" type="Node2D" parent="." unique_id=571724666]
+position = Vector2(113, -6475)
+
+[node name="Enemy2" parent="Enemy" unique_id=2076091342 instance=ExtResource("1_s4405")]
+position = Vector2(-785, 268)
+
+[node name="Enemy3" parent="Enemy" unique_id=76729602 instance=ExtResource("1_s4405")]
+position = Vector2(31, 281)
+
+[node name="Enemy4" parent="Enemy" unique_id=1688825242 instance=ExtResource("1_s4405")]
+position = Vector2(767, 313)
+
+[node name="Enemy5" parent="Enemy" unique_id=1643323607 instance=ExtResource("1_s4405")]
+position = Vector2(549, -265)
+
+[node name="Enemy8" parent="Enemy" unique_id=1379758546 instance=ExtResource("1_s4405")]
+position = Vector2(-501, -305)
+
+[node name="Enemy9" parent="Enemy" unique_id=1576358246 instance=ExtResource("1_s4405")]
+position = Vector2(103, -892)
+
+[node name="Enemy11" parent="Enemy" unique_id=192650230 instance=ExtResource("1_s4405")]
+position = Vector2(1063, -839)
+
+[node name="Enemy13" parent="Enemy" unique_id=1223786554 instance=ExtResource("1_s4405")]
+position = Vector2(-848, -848)
+
+[node name="Enemy10" parent="Enemy" unique_id=1421237767 instance=ExtResource("1_s4405")]
+position = Vector2(1129, -2313)
+
+[node name="Enemy12" parent="Enemy" unique_id=21765383 instance=ExtResource("1_s4405")]
+position = Vector2(10, -2456)
+
+[node name="Enemy14" parent="Enemy" unique_id=239368499 instance=ExtResource("1_s4405")]
+position = Vector2(-559, -1910)
+
+[node name="Enemy15" parent="Enemy" unique_id=1839041693 instance=ExtResource("1_s4405")]
+position = Vector2(511, -2826)
+
+[node name="Enemy16" parent="Enemy" unique_id=2073635995 instance=ExtResource("1_s4405")]
+position = Vector2(-1016, -2923)
+
+[node name="Finish" type="Area2D" parent="." unique_id=544933720]
+position = Vector2(0, -11158)
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish" unique_id=1796881887]
+position = Vector2(176, -857)
+shape = SubResource("CircleShape2D_36wlx")
+
+[connection signal="body_entered" from="Finish" to="." method="_on_finish_body_entered"]

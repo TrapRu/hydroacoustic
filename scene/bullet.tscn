@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dphnbsogb41cp"]
+
+[ext_resource type="Texture2D" uid="uid://haiv3i422xgb" path="res://assets/image/icon.svg" id="1_qwydi"]
+[ext_resource type="Script" uid="uid://dn157iiob07si" path="res://code/bullet.gd" id="1_xw300"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dcxha"]
+
+[node name="Bullet" type="RigidBody2D" unique_id=1683875697 groups=["attack"]]
+rotation = 1.5707964
+collision_layer = 2
+collision_mask = 9
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_xw300")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=796642089]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_qwydi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1989506100]
+shape = SubResource("CircleShape2D_dcxha")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

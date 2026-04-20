@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfxtmlu4nkwhf"]
+
+[ext_resource type="Script" uid="uid://bvue6rasxq2x4" path="res://code/enemy.gd" id="1_h08p8"]
+[ext_resource type="PackedScene" uid="uid://dphnbsogb41cp" path="res://scene/bullet.tscn" id="2_8u16h"]
+[ext_resource type="Texture2D" uid="uid://haiv3i422xgb" path="res://assets/image/icon.svg" id="2_f87vc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vufel"]
+radius = 20.0
+height = 114.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=2076091342 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_h08p8")
+bullet_scene = ExtResource("2_8u16h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=290881912]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vufel")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2037289546]
+visible = false
+rotation = 1.5707964
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_f87vc")
+
+[node name="Timer" type="Timer" parent="." unique_id=213781965]
+wait_time = 5.0
+one_shot = true

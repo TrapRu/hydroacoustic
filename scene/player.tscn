@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://deyg411y65rpf"]
+
+[ext_resource type="Script" uid="uid://bhvit1sjmxwrc" path="res://code/player.gd" id="1_hjaqi"]
+[ext_resource type="PackedScene" uid="uid://c8gcj6klbequ5" path="res://scene/signal.tscn" id="2_s4jxa"]
+[ext_resource type="Script" uid="uid://wb64rw3pxams" path="res://code/HealthComponent.gd" id="3_fvtld"]
+[ext_resource type="PackedScene" uid="uid://3ptka7tjwmit" path="res://scene/ui_object.tscn" id="3_oh5ij"]
+[ext_resource type="AudioStream" uid="uid://bdlq1fyc6dl6u" path="res://assets/audio/target_warning2.wav" id="4_oh5ij"]
+[ext_resource type="Texture2D" uid="uid://dtcr4keds2wri" path="res://assets/image/ship.png" id="4_s4jxa"]
+[ext_resource type="AudioStream" uid="uid://03yihra8te4c" path="res://assets/audio/Get_hit.wav" id="5_hp4bs"]
+[ext_resource type="AudioStream" uid="uid://dc0f27thinvqq" path="res://assets/audio/engine_sound.wav" id="6_g2vtq"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s4jxa"]
+streams_count = 1
+stream_0/stream = ExtResource("4_oh5ij")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2fvbb"]
+random_pitch = 1.0594631
+random_volume_offset_db = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("6_g2vtq")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oh5ij"]
+radius = 14.0
+height = 106.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fvtld"]
+size = Vector2(3, 600)
+center_offset = Vector3(0, -300, 0)
+
+[node name="Player" type="CharacterBody2D" unique_id=1948093102 groups=["player"]]
+collision_layer = 8
+collision_mask = 23
+script = ExtResource("1_hjaqi")
+signal_scene = ExtResource("2_s4jxa")
+signal_ui_scene = ExtResource("3_oh5ij")
+target_warning_sound = SubResource("AudioStreamRandomizer_s4jxa")
+get_hit_sound = ExtResource("5_hp4bs")
+engine_sound = SubResource("AudioStreamRandomizer_2fvbb")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=76612917]
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=934147455]
+texture_filter = 1
+position = Vector2(2, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("4_s4jxa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1639458317]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_oh5ij")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=164321074]
+script = ExtResource("3_fvtld")
+max_health = 3
+metadata/_custom_type_script = "uid://wb64rw3pxams"
+
+[node name="SonarSlot" type="Node2D" parent="." unique_id=320284220]
+
+[node name="Sonar" type="RayCast2D" parent="SonarSlot" unique_id=685987260]
+target_position = Vector2(0, -600)
+collision_mask = 23
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="SonarSlot/Sonar" unique_id=78406687]
+modulate = Color(0, 1.6124506, 0, 1)
+mesh = SubResource("QuadMesh_fvtld")

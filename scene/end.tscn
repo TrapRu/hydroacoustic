@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://doiig71qlm78q"]
+
+[ext_resource type="Script" uid="uid://cff3kl5se4kvh" path="res://code/end.gd" id="1_acqqh"]
+[ext_resource type="FontFile" uid="uid://dxt4papcttj0g" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="4_54bel"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_uheho"]
+
+[node name="FinishScene" type="Control" unique_id=923918644]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_acqqh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1355020555]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer" unique_id=229566091]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(619, 376.00003)
+scale = Vector2(1521.75, 908.75)
+mesh = SubResource("QuadMesh_uheho")
+
+[node name="IntroText" type="RichTextLabel" parent="CanvasLayer" unique_id=448265541]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -581.0
+offset_top = -114.0
+offset_right = 598.0
+offset_bottom = 82.11499
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_54bel")
+theme_override_font_sizes/normal_font_size = 60
+text = "Thanks for playing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1173315699]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
