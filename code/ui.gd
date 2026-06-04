@@ -11,6 +11,7 @@ extends Control
 @onready var speed_bar_up_down: Sprite2D = $CanvasLayer/SpeedBarUpDown
 @onready var black_screen: MeshInstance2D = $CanvasLayer/BlackScreen
 @onready var timer: Timer = $Timer
+@onready var sprite_mode: Sprite2D = $CanvasLayer/SonarMode/Sprite_switch
 
 var tween: Tween
 
@@ -28,6 +29,11 @@ func _physics_process(delta: float) -> void:
 		sprite_switch.frame = 0
 	else:
 		sprite_switch.frame = 1
+		
+	if Global.sonar_mode:
+		sprite_mode.frame = 0
+	else:
+		sprite_mode.frame = 1
 	
 	if get_tree().get_nodes_in_group("player").is_empty():
 		return

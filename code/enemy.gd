@@ -3,8 +3,10 @@ extends CharacterBody2D
 @onready var timer: Timer = $Timer
 
 @export var rotation_speed: float = 0.5
-@export var projectile_speed: float = 100
+
+@export_group("Атака")
 @export var bullet_scene: PackedScene
+@export var projectile_speed: float = 100
 @export var shoot_threshold: float = 0.01
 
 var _prev_player_pos: Vector2
@@ -16,6 +18,7 @@ var _has_target: bool = false
 func _ready() -> void:
 	rotation_degrees = randf() * 360
 
+## Получение текущей позицию игрока
 func update_player_data(current_pos: Vector2) -> void:
 	var current_time = Time.get_unix_time_from_system()
 	var delta_t = current_time - _last_signal_time
@@ -39,6 +42,7 @@ func _physics_process(delta: float) -> void:
 		if get_tree().get_nodes_in_group("player").has(collision):
 			update_player_data(collision.global_position)
 
+## Вычисление вектора движения игрока с упреждением по времени
 func _calculate_intercept_point(shooter_pos: Vector2, target_pos: Vector2, target_vel: Vector2, bullet_spd: float) -> Vector2:
 	var to_target = target_pos - shooter_pos
 	

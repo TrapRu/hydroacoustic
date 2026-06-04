@@ -7,18 +7,26 @@ extends CharacterBody2D
 @onready var mesh_instance_2d: MeshInstance2D = $SonarSlot/Sonar/MeshInstance2D
 @onready var icon: Sprite2D = $Icon
 
+@export_group("Сигнал")
 @export var signal_scene: PackedScene
 @export var signal_ui_scene: PackedScene
+@export var signal_length: float = 600
+@export var signal_rotation: float = 0.075
+@export var signal_mode_scale: float = 2
 
-var rotation_speed: float = 0
-var current_rotation_speed: float = 0
-@export var max_rotation_speed: float = 0.5
-@export var btn_rotation_strength: float = 0.1
+@export_group("Движение")
 var speed: float = 0
 var current_speed: float = 0
 @export var max_speed: float = 50
 @export var btn_speed_strength: float = 10
 
+@export_group("Поворот")
+var rotation_speed: float = 0
+var current_rotation_speed: float = 0
+@export var max_rotation_speed: float = 0.5
+@export var btn_rotation_strength: float = 0.1
+
+@export_group("Звуки")
 @export var target_warning_sound: AudioStream
 @export var get_hit_sound: AudioStream
 @export var engine_sound: AudioStream
@@ -42,14 +50,14 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not Global.sonar_mode:
 		camera_2d.zoom = Vector2(0.5, 0.5)
-		sonar.target_position = Vector2(0, -600)
+		sonar.target_position = Vector2(0, -signal_length)
 		mesh_instance_2d.scale = Vector2(1,1)
-		sonar.rotate(0.075)
+		sonar.rotate(signal_rotation)
 	else:
-		camera_2d.zoom = Vector2(0.25, 0.25)
-		sonar.target_position = Vector2(0, -1200)
-		mesh_instance_2d.scale = Vector2(2,2)
-		sonar.rotate(0.038)
+		camera_2d.zoom = Vector2(0.5, 0.5) / signal_mode_scale
+		sonar.target_position = Vector2(0, -signal_length) * signal_mode_scale
+		mesh_instance_2d.scale = Vector2(1, 1) * signal_mode_scale
+		sonar.rotate(signal_rotation / signal_mode_scale) 
 	
 	if Global.sonar_work:
 		sonar_slot.visible = true
